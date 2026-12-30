@@ -1,0 +1,9 @@
+sdk/
+sortie/
+outils/
+tiers/dlss/
+packs/PixelPerfectionCE/
+packs/sortie/
+packs/__pycache__/
+appli/packs.bin
+__pycache__/

@@ -1,0 +1,358 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Fox Craft 360",
+  "repo": "FoxFlashFR/Fox-Craft-360",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Minecraft: Xbox 360 Edition disc image (.iso).",
+      "help": "The image of your own Xbox 360 disc. Nothing of the game is included.",
+      "role": "game",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        }
+      ],
+      "check": {
+        "xdvdfs": "default.xex",
+        "ids": [
+          "584111F7",
+          "4D530A81"
+        ]
+      }
+    },
+    {
+      "id": "update",
+      "label": "The last title update (TU75) of Minecraft: Xbox 360 Edition.",
+      "help": "Optional: without it, the game runs with Title Update 9, found on the disc.",
+      "role": "update",
+      "optional": true,
+      "formats": [
+        {
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "id": "dlc",
+      "label": "A Minecraft: Xbox 360 Edition skin pack.",
+      "help": "Optional: the free birthday and MINECON packs, or an add-on copied from your own console.",
+      "role": "dlc",
+      "optional": true,
+      "formats": [
+        {
+          "type": "file"
+        }
+      ]
+    }
+  ],
+  "prepare": {
+    "program": [
+      "Fox Craft 360.exe"
+    ],
+    "args": [
+      "--preparer",
+      "--jeu={input:game}",
+      "--maj={input:update}",
+      "--dlc={input:dlc}"
+    ],
+    "env": {
+      "FOXCRAFT_DOSSIER": "{install}"
+    },
+    "label": "Translating and building the game on your PC, from your own disc",
+    "done": [
+      "{install}/moteur/pret.txt"
+    ]
+  },
+  "start": {
+    "program": [
+      "Fox Craft 360.exe"
+    ],
+    "args": [
+      "--jouer"
+    ],
+    "env": {
+      "FOXCRAFT_DOSSIER": "{install}"
+    },
+    "opens": "game"
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{install}/appli.ini"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "version",
+      "label": "Game version",
+      "help": "TU75 is the last update. Each version keeps its own worlds.",
+      "group": "Game",
+      "choices": [
+        {
+          "label": "TU75 (latest)",
+          "set": {
+            "version": "TU75"
+          }
+        },
+        {
+          "label": "TU9",
+          "set": {
+            "version": "TU9"
+          }
+        }
+      ],
+      "defaults": {
+        "version": "TU75"
+      }
+    },
+    {
+      "id": "langue_jeu",
+      "label": "Game language",
+      "help": "Applies the next time the game starts.",
+      "group": "Game",
+      "choices": [
+        {
+          "label": "Français",
+          "set": {
+            "langue_jeu": "fr"
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "langue_jeu": "en"
+          }
+        }
+      ],
+      "defaults": {
+        "langue_jeu": "fr"
+      }
+    },
+    {
+      "id": "aa",
+      "label": "Anti-aliasing",
+      "help": "DLSS needs an NVIDIA RTX card. FSR 3.1 works on any card.",
+      "group": "Picture",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "aa": "none"
+          }
+        },
+        {
+          "label": "FXAA",
+          "set": {
+            "aa": "fxaa"
+          }
+        },
+        {
+          "label": "TAA x8",
+          "set": {
+            "aa": "taa8"
+          }
+        },
+        {
+          "label": "TAA x16",
+          "set": {
+            "aa": "taa16"
+          }
+        },
+        {
+          "label": "AMD FSR 3.1",
+          "set": {
+            "aa": "fsr3"
+          }
+        },
+        {
+          "label": "NVIDIA DLSS",
+          "set": {
+            "aa": "dlss"
+          }
+        }
+      ],
+      "defaults": {
+        "aa": "none"
+      }
+    },
+    {
+      "id": "resolution",
+      "label": "Render resolution",
+      "help": "The size the game is drawn at.",
+      "group": "Picture",
+      "choices": [
+        {
+          "label": "Automatic",
+          "set": {
+            "resolution": "0"
+          }
+        },
+        {
+          "label": "720p (console)",
+          "set": {
+            "resolution": "1"
+          }
+        },
+        {
+          "label": "1440p",
+          "set": {
+            "resolution": "2"
+          }
+        },
+        {
+          "label": "2160p (4K)",
+          "set": {
+            "resolution": "3"
+          }
+        }
+      ],
+      "defaults": {
+        "resolution": "0"
+      }
+    },
+    {
+      "id": "ultrawide",
+      "label": "Ultrawide",
+      "help": "More world on the sides. No effect on a 16:9 screen.",
+      "group": "Picture",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "ultrawide": "1"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "ultrawide": "0"
+          }
+        }
+      ],
+      "defaults": {
+        "ultrawide": "1"
+      }
+    },
+    {
+      "id": "fps",
+      "label": "Frame rate",
+      "help": "Your screen's refresh rate is never changed.",
+      "group": "Picture",
+      "choices": [
+        {
+          "label": "Match the screen",
+          "set": {
+            "fps": "ecran"
+          }
+        },
+        {
+          "label": "60",
+          "set": {
+            "fps": "60"
+          }
+        },
+        {
+          "label": "120",
+          "set": {
+            "fps": "120"
+          }
+        },
+        {
+          "label": "144",
+          "set": {
+            "fps": "144"
+          }
+        },
+        {
+          "label": "Unlimited",
+          "set": {
+            "fps": "libre"
+          }
+        }
+      ],
+      "defaults": {
+        "fps": "ecran"
+      }
+    },
+    {
+      "id": "compteur",
+      "label": "In-game counter",
+      "help": "F9 shows or hides it in the game.",
+      "group": "Picture",
+      "choices": [
+        {
+          "label": "Hidden",
+          "set": {
+            "compteur": "0"
+          }
+        },
+        {
+          "label": "FPS",
+          "set": {
+            "compteur": "1"
+          }
+        },
+        {
+          "label": "Full",
+          "set": {
+            "compteur": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "compteur": "0"
+      }
+    }
+  ],
+  "saves": [
+    "{install}/sauvegardes",
+    "{install}/sauvegardes TU75",
+    "{install}/profils",
+    "{install}/appli.ini",
+    "{install}/reglages.toml"
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{install}/sauvegardes TU75",
+        "if": "{install}/sauvegardes TU75"
+      },
+      {
+        "path": "{install}/sauvegardes"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{install}/moteur/logs"
+      }
+    ],
+    "game": [
+      {
+        "path": "{install}/jeu"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "My worlds",
+      "help": "The folder of your worlds.",
+      "open": "saves"
+    }
+  ],
+  "system": {
+    "windows": {
+      "version": "10"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+﻿FOX CRAFT 360, par FoxFlashFR
+
+Minecraft: Xbox 360 Edition sur PC, à partir de TON disque. Aucun fichier du jeu n'est fourni.
+
+POUR JOUER
+1. Sors tout le .zip dans un dossier (pas seulement l'exe).
+2. Ouvre « Fox Craft 360.exe ».
+3. MES FICHIERS : choisis l'image (.iso) de ton disque, et la dernière mise à jour (TU75) si tu l'as.
+4. PRÉPARER LE JEU. L'appli copie le jeu, le traduit puis le compile sur ton PC. C'est à faire une seule fois : quelques minutes sur un PC récent, plus sur un vieux.
+5. JOUER !
+
+Le jeu fabriqué vient de ton disque : il est pour toi, ne le partage pas.
+
+IL FAUT : Windows 10 ou 11 (64 bits), une carte graphique avec Vulkan 1.2, 4 Go libres.

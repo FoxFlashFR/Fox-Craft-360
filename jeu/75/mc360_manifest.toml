@@ -1,0 +1,66 @@
+[project]
+name = "mc360"
+sdk_version = "0.10.0"
+game_root = "game"
+
+[entrypoint]
+generate_exception_handlers = true
+file_path = "game/default.xex"
+out_directory_path = "generated/default"
+includes = []
+# setjmp / longjmp de la bibliotheque C du jeu (memes instructions que dans la TU9)
+setjmp_address = 0x82B96480
+longjmp_address = 0x82B95F50
+
+# Entrees atteintes seulement par un saut direct depuis une autre fonction (relevees a la validation).
+[entrypoint.functions]
+0x828FC210 = { name = "sub_828FC210" }
+0x828FC200 = { name = "sub_828FC200" }
+0x828FC1F8 = { name = "sub_828FC1F8" }
+0x828C9300 = { name = "sub_828C9300" }
+0x82B09098 = { end = 0x82B097C0 }
+
+# Petites fonctions connues seulement par leur adresse (tables, rappels) : pointeurs sans prologue.
+0x82622618 = { name = "sub_82622618" }
+0x82628138 = { name = "sub_82628138" }
+0x826F42C8 = { name = "sub_826F42C8" }
+0x826F42D8 = { name = "sub_826F42D8" }
+0x82732F20 = { name = "sub_82732F20" }
+0x82732F30 = { name = "sub_82732F30" }
+0x827E3DE8 = { name = "sub_827E3DE8" }
+0x827EBE30 = { name = "sub_827EBE30" }
+0x82A81740 = { name = "sub_82A81740" }
+0x82A81750 = { name = "sub_82A81750" }
+0x82A97968 = { name = "sub_82A97968" }
+0x82A99E88 = { name = "sub_82A99E88" }
+0x82A9C1E8 = { name = "sub_82A9C1E8" }
+0x82A9C1F0 = { name = "sub_82A9C1F0" }
+0x82A9C1F8 = { name = "sub_82A9C1F8" }
+0x82A9C200 = { name = "sub_82A9C200" }
+0x82A9C210 = { name = "sub_82A9C210" }
+0x82A9C218 = { name = "sub_82A9C218" }
+0x82A9C270 = { name = "sub_82A9C270" }
+0x82AA1478 = { name = "sub_82AA1478" }
+0x82AA1480 = { name = "sub_82AA1480" }
+0x82AA1488 = { name = "sub_82AA1488" }
+0x82AA1498 = { name = "sub_82AA1498" }
+0x82AA14A0 = { name = "sub_82AA14A0" }
+0x82AA14A8 = { name = "sub_82AA14A8" }
+0x82AA14B0 = { name = "sub_82AA14B0" }
+0x82AA14B8 = { name = "sub_82AA14B8" }
+0x82AA14C0 = { name = "sub_82AA14C0" }
+0x82AA2840 = { name = "sub_82AA2840" }
+0x82AA2850 = { name = "sub_82AA2850" }
+0x82AA2858 = { name = "sub_82AA2858" }
+0x82AA2860 = { name = "sub_82AA2860" }
+0x82AA2FB8 = { name = "sub_82AA2FB8" }
+0x82AA3E38 = { name = "sub_82AA3E38" }
+0x82AA4B90 = { name = "sub_82AA4B90" }
+0x82AA7A78 = { name = "sub_82AA7A78" }
+0x82AB1810 = { name = "sub_82AB1810" }
+0x82AB4128 = { name = "sub_82AB4128" }
+0x82AB5370 = { name = "sub_82AB5370" }
+0x82AB58D8 = { name = "sub_82AB58D8" }
+0x82AB58E8 = { name = "sub_82AB58E8" }
+0x82AB7210 = { name = "sub_82AB7210" }
+0x82AB7230 = { name = "sub_82AB7230" }

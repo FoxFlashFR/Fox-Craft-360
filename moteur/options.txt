@@ -1,0 +1,5 @@
+--target=x86_64-w64-mingw32 -nostdinc -nostdinc++
+-isystem "@FAB@/inclus/cpp" -isystem "@FAB@/inclus/cpp/x86_64-w64-mingw32" -isystem "@FAB@/inclus/cpp/backward"
+-isystem "@FAB@/zig/lib/include" -isystem "@FAB@/inclus/mingw" -isystem "@FAB@/inclus/moteur" -I"@FAB@/inclus/cales" -I"@GEN@"
+-DNOMINMAX -DREX_HAS_VULKAN=1 -DSPDLOG_COMPILED_LIB -DSPDLOG_FMT_EXTERNAL -DWIN32_LEAN_AND_MEAN -DNDEBUG
+-march=x86-64-v2 -msse4.1 -femulated-tls -fasync-exceptions -O2 -std=gnu++23 -g0 -w
