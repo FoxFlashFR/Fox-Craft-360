@@ -84,7 +84,7 @@ int main(int nb, char** av) {
 #endif
   SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1"); SDL_SetHint(SDL_HINT_VIDEO_ALLOW_SCREENSAVER, "1"); if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) return 1;
 #ifdef _WIN32
-  InitializeCriticalSection(&prep::g_cs); CoInitializeEx(0, COINIT_APARTMENTTHREADED); prep::W dd = prep::Env(L"FOXCRAFT_DOSSIER"); g_dos = dd.empty() ? "C:\\Jeux\\Fox Craft 360" : prep::U8(dd); prep::g_dos = prep::De(g_dos); int nbW = 0; wchar_t** avW = CommandLineToArgvW(GetCommandLineW(), &nbW); for (int i = 1; i < nbW; ++i) if (!wcscmp(avW[i], L"--jouer")) g_direct = true; else if (!wcscmp(avW[i], L"--preparer")) return prep::SansFenetre(nbW, avW); wchar_t lg[16] = {}; GetUserDefaultLocaleName(lg, 16); g_fr = !wcsncmp(lg, L"fr", 2);
+  InitializeCriticalSection(&prep::g_cs); CoInitializeEx(0, COINIT_APARTMENTTHREADED); prep::W dd = prep::Env(L"FOXCRAFT_DOSSIER"); if (dd.empty() && !prep::Env(L"RECOMPLAUNCHER").empty()) { wchar_t me[1024]; GetModuleFileNameW(0, me, 1024); *wcsrchr(me, L'\\') = 0; dd = me; }  /* RecompLauncher : tout reste dans le dossier du jeu */ g_dos = dd.empty() ? "C:\\Jeux\\Fox Craft 360" : prep::U8(dd); prep::g_dos = prep::De(g_dos); int nbW = 0; wchar_t** avW = CommandLineToArgvW(GetCommandLineW(), &nbW); for (int i = 1; i < nbW; ++i) if (!wcscmp(avW[i], L"--jouer")) g_direct = true; else if (!wcscmp(avW[i], L"--preparer")) return prep::SansFenetre(nbW, avW); wchar_t lg[16] = {}; GetUserDefaultLocaleName(lg, 16); g_fr = !wcsncmp(lg, L"fr", 2);
 #else
   g_dos = getenv("FOXCRAFT_DOSSIER") ? getenv("FOXCRAFT_DOSSIER") : "/tmp/foxcraft"; for (int i = 1; i < nb; ++i) g_direct |= !strcmp(av[i], "--jouer");
 #endif
