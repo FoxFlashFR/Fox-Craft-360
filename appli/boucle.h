@@ -70,7 +70,7 @@ static void Habillage() {
 static void Essai(int n) {  // captures automatiques, pour mes essais
   static const char* s = getenv("FOX_ESSAI"); if (!s) return; static S r = s; static int a = 0; static size_t i = 0; if (n < 40 || ++a % 9) return; if (i >= r.size()) { g_fin = true; return; } char c = r[i++]; E = {}; E.p = {-1, -1}; g_dernier = 1; switch (c) { case 'h': E.haut = true; break; case 'b': E.bas = true; break; case 'g': E.gauche = true; break; case 'd': E.droite = true; break; case 'o': E.ok = true; break; case 'r': E.retour = true; break; case 'n': E.rb = true; break; case 'P': tex::Lancer(getenv("FOX_PACK")); break; case 'B': Bulle("Lucas", "joue dans un monde. Tu peux le rejoindre."); break; case '.': break; case 's': { static int k; char f[60]; snprintf(f, 60, "/tmp/app%02d.bmp", k++); SDL_Surface* p = SDL_RenderReadPixels(g_r, 0); if (p) SDL_SaveBMP(p, f), SDL_DestroySurface(p); } } }
 
-// --jouer : le jeu demarre tout de suite, et l'appli se ferme avec lui (RecompLauncher, raccourcis).
+// --jouer : le jeu demarre tout de suite, et l'appli se ferme avec lui (raccourcis, ou reglage « Play opens » de RecompLauncher).
 static bool g_direct = false;
 // Les packs Fox Craft, dessines pour cette appli : ils vont dans le dossier dlc a cote des autres.
 static void PacksFox() {
@@ -88,7 +88,7 @@ int main(int nb, char** av) {
 #else
   g_dos = getenv("FOXCRAFT_DOSSIER") ? getenv("FOXCRAFT_DOSSIER") : "/tmp/foxcraft"; for (int i = 1; i < nb; ++i) g_direct |= !strcmp(av[i], "--jouer");
 #endif
-  I.Lire(P(g_dos) / "appli.ini"); if (!I("langue").empty()) g_fr = I("langue") == "fr"; R.p = P(g_dos) / "reglages.toml"; const char* tl = getenv("FOX_TAILLE"); int tw = 1280, th = 720; if (tl) sscanf(tl, "%dx%d", &tw, &th); g_w = SDL_CreateWindow("Fox Craft 360", tw, th, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY | (tl ? 0 : SDL_WINDOW_FULLSCREEN)); if (!g_w) return 2; g_r = SDL_CreateRenderer(g_w, 0); if (!g_r) return 3; SDL_SetRenderVSync(g_r, 1);
+  I.Lire(P(g_dos) / "appli.ini"); if (getenv("RECOMPLAUNCHER") && I("demarrage", "appli") == "jeu") g_direct = true;  /* reglage de RecompLauncher : Jouer ouvre le menu de l'appli, ou le jeu directement */ if (!I("langue").empty()) g_fr = I("langue") == "fr"; R.p = P(g_dos) / "reglages.toml"; const char* tl = getenv("FOX_TAILLE"); int tw = 1280, th = 720; if (tl) sscanf(tl, "%dx%d", &tw, &th); g_w = SDL_CreateWindow("Fox Craft 360", tw, th, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY | (tl ? 0 : SDL_WINDOW_FULLSCREEN)); if (!g_w) return 2; g_r = SDL_CreateRenderer(g_w, 0); if (!g_r) return 3; SDL_SetRenderVSync(g_r, 1);
   IMGUI_CHECKVERSION(); ImGui::CreateContext(); ImGuiIO& io = ImGui::GetIO(); io.IniFilename = 0; io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange; ImFontConfig fc; fc.FontDataOwnedByAtlas = false; g_mono = io.Fonts->AddFontFromMemoryTTF((void*)don_mono, int(don_mono_n), 20, &fc); g_titre = io.Fonts->AddFontFromMemoryTTF((void*)don_ps, int(don_ps_n), 20, &fc); ImGui_ImplSDL3_InitForSDLRenderer(g_w, g_r); ImGui_ImplSDLRenderer3_Init(g_r); SDL_StartTextInput(g_w);
   Profils(); Volumes(); if (son::Ouvrir()) ChargerMusique(); PacksFox(); if (!getenv("RECOMPLAUNCHER")) MettreAJourCopie(); if (!JeuPret()) g_direct = false; if (g_direct) Jouer(); else if (!getenv("RECOMPLAUNCHER")) Bienvenue(); Uint64 t0 = SDL_GetTicksNS(); int n = 0; bool cache = false; if (!JeuPret() && !getenv("FOX_ESSAI")) g_page = 8;
   while (!g_fin) {

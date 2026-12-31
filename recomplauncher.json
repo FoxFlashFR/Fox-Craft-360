@@ -73,13 +73,10 @@
     "program": [
       "Fox Craft 360.exe"
     ],
-    "args": [
-      "--jouer"
-    ],
     "env": {
       "FOXCRAFT_DOSSIER": "{install}"
     },
-    "opens": "game"
+    "opens": "launcher"
   },
   "config": [
     {
@@ -93,6 +90,29 @@
     }
   ],
   "settings": [
+    {
+      "id": "demarrage",
+      "label": "Play opens",
+      "help": "The app's menu holds profiles, skins, texture packs, worlds and online play.",
+      "group": "Game",
+      "choices": [
+        {
+          "label": "The app's menu",
+          "set": {
+            "demarrage": "appli"
+          }
+        },
+        {
+          "label": "The game directly",
+          "set": {
+            "demarrage": "jeu"
+          }
+        }
+      ],
+      "defaults": {
+        "demarrage": "appli"
+      }
+    },
     {
       "id": "version",
       "label": "Game version",
