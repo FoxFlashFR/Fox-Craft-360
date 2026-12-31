@@ -4,6 +4,8 @@
 
 *Par FoxFlashFR. [English below](#english).*
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 Minecraft: Xbox 360 Edition sur PC, à partir de **ton propre disque**.
 
 **Aucun fichier du jeu n'est fourni**, ni ici, ni dans les releases. L'appli lit ton disque, traduit le jeu puis le compile sur ton PC. Le résultat est pour toi : ne le partage pas.
