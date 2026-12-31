@@ -7,7 +7,7 @@ on:
       version:
         description: 'Version'
         required: true
-        default: '1.0.0'
+        default: '1.0.1'
 permissions:
   contents: write
 jobs:
@@ -21,13 +21,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang-19 lld-19 cmake ninja-build g++-mingw-w64-x86-64-win32 libz-mingw-w64-dev zip unzip python3-pil python3-numpy python3-pip
       - name: Fabriquer
-        run: bash construire.sh
+        env:
+          VERSION_BRUTE: ${{ inputs.version || github.ref_name }}
+        run: VERSION="${VERSION_BRUTE#v}" bash construire.sh
       - uses: actions/upload-artifact@v4
         with:
           name: Fox-Craft-360
-          path: sortie/Fox-Craft-360-windows-x64.zip
+          path: sortie/Fox-Craft-360-v*-Windows-x64.zip
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version || github.ref_name }}
-        run: gh release create "v${VERSION#v}" sortie/Fox-Craft-360-windows-x64.zip --target "$GITHUB_SHA" --title "Fox Craft 360 ${VERSION#v}" --notes-file NOTES.md
+        run: gh release create "v${VERSION#v}" "sortie/Fox-Craft-360-v${VERSION#v}-Windows-x64.zip" --target "$GITHUB_SHA" --title "Fox Craft 360 ${VERSION#v}" --notes-file NOTES.md
