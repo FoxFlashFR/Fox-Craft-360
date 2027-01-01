@@ -28,7 +28,7 @@
     {
       "id": "update",
       "label": "The last title update (TU75) of Minecraft: Xbox 360 Edition.",
-      "help": "Optional: without it, the game runs with Title Update 9, found on the disc.",
+      "help": "Optional: your own file or a .zip that holds it, under any name. Without it, the game runs with Title Update 9, found on the disc. You can add it later.",
       "role": "update",
       "optional": true,
       "formats": [
