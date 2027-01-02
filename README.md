@@ -24,7 +24,7 @@ Avec **RecompLauncher**, tout ça se fait depuis sa page : le `.zip` contient `r
 - Ultrawide, DLSS, FSR 3.1, TAA, FXAA, images par seconde débloquées.
 - Quatre joueurs en écran partagé, et jeu en ligne entre amis avec un code.
 - Profils, copies de secours des mondes, captures, succès, compteur (F9).
-- 32 skins et 6 packs de textures originaux, à choisir dans les menus du jeu.
+- 48 skins (dont les packs Hiver et Halloween) et 6 packs de textures originaux, à choisir dans les menus du jeu.
 - Tes propres skins et packs de textures.
 
 ## Ce qu'il faut

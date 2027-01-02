@@ -1,17 +1,21 @@
-## Fox Craft 360 1.0.4
+## Fox Craft 360 1.0.5
 
-**Plus fluide sur les PC portables et les petites configurations.**
+**Deux nouveaux packs de skins gratuits : Hiver et Halloween.** 16 skins originaux, dessinés pour Fox Craft 360, avec chapeaux, bois, ailes et couronnes en relief.
 
-- **Puces graphiques intégrées** (Intel UHD, Iris, Radeon intégrée...) : sous Windows, la résolution « Automatique » reste maintenant en 720p, comme sur la console. Avant, elle montait à 1440p sur un écran 1080p, soit 4 fois plus de travail. Tu peux toujours choisir une autre résolution dans Graphismes.
-- **Journal plus utile** : il note les réglages d'image, les images par seconde et chaque blocage. Si le jeu rame, joue une dizaine de minutes et envoie-le avec ton message.
+- **Hiver enchanté** : Renard au bonnet, Bonhomme de neige, Lutin, Renne aux guirlandes, Père Noël, Pingouin, Pain d'épices, Sorcière du givre.
+- **Soir d'Halloween** : Renard citrouille, Squelette chic, Chat noir, Faucheuse, Savant fou, Chauve-souris, Reine araignée, Monstre à bonbons.
 
-Rien ne change avec une vraie carte graphique, ni sur Steam Deck et Linux. Tes mondes et ton jeu déjà préparé restent comme ils sont. Aucun fichier du jeu n'est fourni.
+Ils s'ajoutent tout seuls : ouvre l'appli une fois après la mise à jour, lance le jeu, puis va dans « Changer de skin ». Pas besoin de préparer le jeu à nouveau, et tes mondes restent comme ils sont.
+
+Ces packs sont des créations originales, pas les packs officiels de Minecraft. Aucun fichier du jeu n'est fourni.
 
 ---
 
-**Smoother on laptops and small PCs.**
+**Two new free skin packs: Winter and Halloween.** 16 original skins, drawn for Fox Craft 360, with 3D hats, antlers, wings and crowns.
 
-- **Integrated graphics** (Intel UHD, Iris, integrated Radeon...): on Windows, the "Automatic" resolution now stays at 720p, like the console. Before, it went up to 1440p on a 1080p screen, which is 4 times more work. You can still pick another resolution in Graphics.
-- **More useful log**: it notes the picture settings, the frame rate and every freeze. If the game runs slowly, play for about ten minutes and send the log with your report.
+- **Winter Magic**: Cosy Fox, Snowman, Elf, Festive Reindeer, Santa Claus, Penguin, Gingerbread, Frost Sorceress.
+- **Halloween Night**: Pumpkin Fox, Dapper Skeleton, Black Cat, Grim Reaper, Mad Scientist, Bat, Spider Queen, Candy Monster.
 
-Nothing changes with a dedicated graphics card, or on Steam Deck and Linux. Your worlds and your prepared game stay as they are. No game files are included.
+They are added automatically: open the app once after updating, start the game, then go to "Change Skin". No need to set up the game again, and your worlds stay as they are.
+
+These packs are original creations, not the official Minecraft packs. No game files are included.
