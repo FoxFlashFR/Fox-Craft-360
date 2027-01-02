@@ -15,6 +15,8 @@
 #ifdef _WIN32
 #include "prep_win.h"
 #include "nv.h"
+#include <d3d11.h>
+#include <dxgi.h>
 #else
 #include <unistd.h>
 #endif
@@ -25,7 +27,7 @@
 #define FOX_MENTION_FR "Le jeu est traduit en programme Windows \xC3\xA0 partir de ton propre disque. Ce programme contient donc des morceaux de ton jeu : garde-le pour toi"
 #define FOX_MENTION_EN "The game is translated into a Windows program from your own disc. This program therefore contains parts of your game: keep it to yourself"
 #endif
-static const char* kNumero = "17";
+static const char* kNumero = "18";
 extern "C" { extern const unsigned char don_mono[], don_ps[], don_theme[], don_packs[], don_rl[]; extern const unsigned don_mono_n, don_ps_n, don_theme_n, don_packs_n, don_rl_n; }
 
 // ---------------------------------------------------------------- etat

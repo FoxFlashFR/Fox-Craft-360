@@ -209,7 +209,7 @@
     {
       "id": "resolution",
       "label": "Render resolution",
-      "help": "The size the game is drawn at.",
+      "help": "The size the game is drawn at. Automatic follows your screen, or stays at 720p on integrated graphics.",
       "group": "Picture",
       "choices": [
         {

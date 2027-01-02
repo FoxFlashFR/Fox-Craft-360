@@ -34,4 +34,4 @@ sed "s#@MOTEUR@#$S/moteur.bin#" app.rc > "$S/obj/app.rc"; $X-windres -I . "$S/ob
 $X-g++-win32 -O2 -std=c++20 -w -municode -DUNICODE -D_UNICODE -DFOX_PUBLIC -I. -I$IM -I"$R/sdk/thirdparty/sdl3/include" -c main.cpp -o "$S/obj/main.o"
 $X-g++-win32 -static -s -mwindows "$S"/obj/*.o "$S/sdl/libSDL3.a" -o "$P/Fox Craft 360.exe" -lole32 -loleaut32 -luuid -lshell32 -luser32 -lgdi32 -lz -limm32 -lwinmm -lsetupapi -lversion -lcfgmgr32 -lhid -ladvapi32 -lshlwapi -ldxgi -lws2_32
 cd ..; cp recomplauncher.json "$P/"; cp LISEZMOI.txt "$P/"; cp moteur/licences.txt "$P/licences/"; cp tiers/dlss/LICENSE.txt "$P/licences/NVIDIA-DLSS.txt"; cp tiers/ffx/LICENSE.txt "$P/licences/AMD-FidelityFX.txt"; cp sdk/LICENSE "$P/licences/ReXGlue.txt" 2>/dev/null || true
-echo "== zip"; Z=$S/Fox-Craft-360-v${VERSION:-1.0.3}-Windows-x64.zip; [ -e "$Z" ] && mv "$Z" "$Z.ancien"; (cd "$P"; zip -q -r -9 "$Z" .); ls -la "$Z"
+echo "== zip"; Z=$S/Fox-Craft-360-v${VERSION:-1.0.4}-Windows-x64.zip; [ -e "$Z" ] && mv "$Z" "$Z.ancien"; (cd "$P"; zip -q -r -9 "$Z" .); ls -la "$Z"

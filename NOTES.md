@@ -1,23 +1,17 @@
-## Fox Craft 360 1.0.3
+## Fox Craft 360 1.0.4
 
-**La mise à jour TU75 est bien plus facile à ajouter.**
+**Plus fluide sur les PC portables et les petites configurations.**
 
-- **Ajout après coup** : tu peux ajouter la TU75 même si le jeu est déjà préparé. Avant, elle était ignorée sans rien dire.
-- **Fichier mieux reconnu** : renommé, ou dans un .zip sans ses dossiers d'origine, il est trouvé quand même.
-- **Messages clairs** : si le fichier est introuvable, abîmé ou d'une autre version, l'appli te dit ce qui ne va pas.
-- **Disque sans mise à jour** : si ton image de disque ne contient pas la TU9, la TU75 suffit pour jouer.
-- **Steam Deck** : les chemins de fichiers Linux donnés par RecompLauncher sont mieux pris en charge.
+- **Puces graphiques intégrées** (Intel UHD, Iris, Radeon intégrée...) : sous Windows, la résolution « Automatique » reste maintenant en 720p, comme sur la console. Avant, elle montait à 1440p sur un écran 1080p, soit 4 fois plus de travail. Tu peux toujours choisir une autre résolution dans Graphismes.
+- **Journal plus utile** : il note les réglages d'image, les images par seconde et chaque blocage. Si le jeu rame, joue une dizaine de minutes et envoie-le avec ton message.
 
-La TU9 est déjà sur ton disque : rien à ajouter pour elle. La TU75 est facultative et vient de ta propre console. Tes mondes et ton jeu déjà préparé ne changent pas. Aucun fichier du jeu n'est fourni.
+Rien ne change avec une vraie carte graphique, ni sur Steam Deck et Linux. Tes mondes et ton jeu déjà préparé restent comme ils sont. Aucun fichier du jeu n'est fourni.
 
 ---
 
-**The TU75 update is much easier to add.**
+**Smoother on laptops and small PCs.**
 
-- **Add it later**: you can add TU75 even when the game is already set up. Before, it was silently ignored.
-- **Better file detection**: a renamed file, or one in a .zip without its original folders, is now found.
-- **Clear messages**: if the file is missing, damaged or another version, the app tells you what is wrong.
-- **Disc without an update**: if your disc image doesn't hold TU9, TU75 alone is enough to play.
-- **Steam Deck**: Linux file paths given by RecompLauncher are handled better.
+- **Integrated graphics** (Intel UHD, Iris, integrated Radeon...): on Windows, the "Automatic" resolution now stays at 720p, like the console. Before, it went up to 1440p on a 1080p screen, which is 4 times more work. You can still pick another resolution in Graphics.
+- **More useful log**: it notes the picture settings, the frame rate and every freeze. If the game runs slowly, play for about ten minutes and send the log with your report.
 
-TU9 is already on your disc, so there is nothing to add for it. TU75 is optional and comes from your own console. Your worlds and the game you already built stay as they are. No game files are included.
+Nothing changes with a dedicated graphics card, or on Steam Deck and Linux. Your worlds and your prepared game stay as they are. No game files are included.
